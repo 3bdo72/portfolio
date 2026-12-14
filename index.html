@@ -3,7 +3,7 @@
   Mono Designer Portfolio: template and visual blueprint.
   Images load from images/<id>.webp next to this file; fonts load from the fontsource CDN.
   Build a single self-contained file (images and fonts embedded) with: node scripts/inline-assets.mjs path/to/source.html path/to/index.html
-  
+
 -->
 <html lang="en">
 <head>
@@ -765,6 +765,22 @@ select.field-input { appearance: none; -webkit-appearance: none; padding-right: 
 .shot.is-wide { grid-column: 1 / -1; }
 @media (max-width: 720px) { .shot-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 1024px) { .poster-grid.is-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1260px; } }
+
+/* =========================================================================
+   MY RESUME PAGE
+   ========================================================================= */
+.resume-bar { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; padding: 18px 22px; border: 1.5px solid var(--line-strong); border-radius: var(--r-ctl); background: var(--paper-3); margin-bottom: 22px; }
+.resume-meta b { display: block; font-size: 15.5px; font-weight: 700; letter-spacing: -.01em; }
+.resume-meta span { font-size: 13px; color: var(--soft); }
+.resume-frame { border: 1.5px solid var(--line-strong); border-radius: var(--r-ctl); background: var(--paper-3); overflow: hidden; }
+.resume-frame iframe { display: block; width: 100%; height: clamp(540px, 78vh, 900px); border: 0; background: var(--paper-2); }
+.resume-note { font-size: 13px; color: var(--soft); margin: 12px 2px 0; }
+@media (max-width: 640px) { .resume-bar { padding: 16px; } .resume-frame iframe { height: 70vh; } }
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .nav a { white-space: nowrap; padding: 0 8px; font-size: 12px; letter-spacing: .09em; }
+  .nav a::after { left: 8px; right: 8px; }
+  .wordmark span { display: none; }
+}
 </style>
 </head>
 <body>
@@ -818,6 +834,7 @@ select.field-input { appearance: none; -webkit-appearance: none; padding-right: 
       <a href="#/about" data-nav="about">About</a>
       <a href="#/work" data-nav="work">Projects</a>
       <a href="#/services" data-nav="services">What I do</a>
+      <a href="#/resume" data-nav="resume">My Resume</a>
       <a href="#/contact" data-nav="contact">Contact</a>
     </nav>
     <a class="btn btn-sm header-cta" href="#/contact">Get in touch <svg class="ic ic-go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
@@ -835,7 +852,8 @@ select.field-input { appearance: none; -webkit-appearance: none; padding-right: 
     <a href="#/about" data-nav="about">About <span>02</span></a>
     <a href="#/work" data-nav="work">Projects <span>03</span></a>
     <a href="#/services" data-nav="services">What I do <span>04</span></a>
-    <a href="#/contact" data-nav="contact">Contact <span>05</span></a>
+    <a href="#/resume" data-nav="resume">My Resume <span>05</span></a>
+    <a href="#/contact" data-nav="contact">Contact <span>06</span></a>
   </nav>
   <div class="sheet-foot">
     <p class="small" style="color:var(--muted)">abdelrahman.odoodev@gmail.com<br>Open to Odoo roles</p>
@@ -1171,11 +1189,12 @@ access_author_manager,model_library_author,<s>group_manager</s>,crud</code></pre
 
     <aside class="contact-card on-ink rv" style="--i:1" aria-labelledby="cc-h">
       <h2 id="cc-h">Contact</h2>
-      <p>Replies by email. Remote work, or on site in Alexandria.</p>
+      <p>Replies by email or WhatsApp. Remote work, or on site in Alexandria.</p>
       <div class="c-rows">
         <div class="c-row"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>Email</small><b>abdelrahman.odoodev@gmail.com</b></span><button class="copy-btn" type="button" data-copy="abdelrahman.odoodev@gmail.com" aria-label="Copy email address"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+        <div class="c-row"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg></span><span><small>WhatsApp</small><b><a href="https://wa.me/201063097699" target="_blank" rel="noopener">+20 106 309 7699</a></b></span><button class="copy-btn" type="button" data-copy="+201063097699" aria-label="Copy phone number"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
         <div class="c-row"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-at-sign"/></svg></span><span><small>GitHub</small><b><a href="https://github.com/3bdo72" target="_blank" rel="noopener">github.com/3bdo72</a></b></span><span></span></div>
-        <div class="c-row"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span><small>LinkedIn</small><b><a href="https://www.linkedin.com/in/abdelrahman-soliman-25351421a" target="_blank" rel="noopener">abdelrahman-soliman</a></b></span><span></span></div>
+        <div class="c-row"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span><small>LinkedIn</small><b><a href="https://www.linkedin.com/in/abdelrahman-soliman-odoo" target="_blank" rel="noopener">abdelrahman-soliman-odoo</a></b></span><span></span></div>
         <div class="c-row"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-map-pin"/></svg></span><span><small>Based in</small><b>Alexandria, Egypt</b></span><span></span></div>
         <div class="c-row"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span><span><small>Availability</small><b>Open to Odoo roles</b></span><span></span></div>
       </div>
@@ -1186,6 +1205,36 @@ access_author_manager,model_library_author,<s>group_manager</s>,crud</code></pre
       </ol>
     </aside>
   </div>
+</section>
+
+<!-- =====================================================================
+     MY RESUME
+     ===================================================================== -->
+<section class="page" data-page="resume" data-title="My Resume | Abdelrahman Soliman" aria-labelledby="resume-h" hidden>
+  <div class="wrap page-head">
+    <h2 class="chip-label rv">My Resume</h2>
+    <h1 class="h1 rv" style="--i:1" id="resume-h">The CV, one page.</h1>
+    <p class="lead rv" style="--i:2">The same CV I send with applications: the four public Odoo modules, the stack, and the links to the code.</p>
+  </div>
+
+  <div class="wrap" style="padding-bottom:var(--section)">
+    <div class="resume-bar rv">
+      <div class="resume-meta">
+        <b>Abdelrahman Soliman - Odoo Dev</b>
+        <span>PDF, one page, updated December 2026</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Open the PDF <svg class="ic ic-go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        <a class="btn btn-ghost" href="resume.pdf" download="Abdelrahman Soliman - Odoo Dev.pdf">Download <svg class="ic ic-go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      </div>
+    </div>
+
+    <div class="resume-frame rv" style="--i:1">
+      <iframe src="resume.pdf" title="Abdelrahman Soliman - Odoo Dev, one page CV" loading="lazy"></iframe>
+    </div>
+    <p class="resume-note">If the preview stays blank on a phone, use Open the PDF above.</p>
+  </div>
+  <div data-cta></div>
 </section>
 
 <!-- =====================================================================
@@ -1225,6 +1274,7 @@ access_author_manager,model_library_author,<s>group_manager</s>,crud</code></pre
           <li><a href="#/about">About</a></li>
           <li><a href="#/work">Projects</a></li>
           <li><a href="#/services">What I do</a></li>
+          <li><a href="#/resume">My Resume</a></li>
           <li><a href="#/contact">Contact</a></li>
         </ul>
       </div>
@@ -1236,6 +1286,7 @@ access_author_manager,model_library_author,<s>group_manager</s>,crud</code></pre
         <h3>Contact</h3>
         <ul>
           <li><button type="button" class="footer-copy" data-copy="abdelrahman.odoodev@gmail.com" aria-label="Copy email address abdelrahman.odoodev@gmail.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>abdelrahman.odoodev@gmail.com</button></li>
+          <li><a class="fc" href="https://wa.me/201063097699" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>+20 106 309 7699</a></li>
           <li><a class="fc" href="https://github.com/3bdo72" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-at-sign"/></svg>github.com/3bdo72</a></li>
           <li><span class="fc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-map-pin"/></svg>Alexandria, Egypt</span></li>
           <li><a class="fc" href="#/contact"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg>Open to Odoo roles</a></li>
